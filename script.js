@@ -177,8 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   const bioMessages = [
-    "Développeur payant : Pour toutes demandes me mp discord.",
-    "Dévelope : Des bots discord, des plugins (avec paper)/mods (avec fabric) minecraft, des sites webs et des applications."
+    "Developeur passioné par le developement dans toutes ces formes.",
+    "MINECRAFT!!!",
+    "Va regarder mes compétences!!!"
   ];
   let bioText = '';
   let bioIndex = 0;
