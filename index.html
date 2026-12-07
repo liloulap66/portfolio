@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>liloulap - portfolio</title>
+<title>liloulap</title>
 <meta name="description" content="Portfolio de liloulap : bots Discord, launchers, mods et jeux web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -763,11 +763,16 @@ document.querySelectorAll('.split-reveal').forEach(el => {
 const cards = gsap.utils.toArray('.p-card');
 cards.forEach((c, i) => {
   c.style.top = `calc(12vh + ${i * 18}px)`;
+  // la carte apparaît en fondu en montant (lissé, et ça marche aussi en remontant)
+  gsap.fromTo(c, { opacity: 0, y: 80 }, { opacity: 1, y: 0, ease: 'power2.out',
+    scrollTrigger: { trigger: c, start: 'top bottom', end: 'top 55%', scrub: .8 } });
   gsap.from(c.querySelectorAll('h3, .p-info p, .tags span'), { y: 60, opacity: 0, stagger: .06, duration: 1, ease: 'expo.out',
-    scrollTrigger: { trigger: c, start: 'top 70%' } });
+    scrollTrigger: { trigger: c, start: 'top 70%', toggleActions: 'play none none reverse' } });
+  // la carte d'en dessous s'assombrit doucement quand la suivante arrive (plus de passage au noir d'un coup)
   if (i < cards.length - 1) {
-    gsap.to(c, { scale: .9 - (cards.length - i) * .01, filter: 'brightness(.35) blur(2px)', ease: 'none',
-      scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
+    // départ explicite à brightness(1) : depuis 'none', GSAP partait de brightness(0) = noir direct
+    gsap.fromTo(c, { scale: 1, filter: 'brightness(1)' }, { scale: .92 - (cards.length - i) * .008, filter: 'brightness(.55)', ease: 'power1.in', immediateRender: false,
+      scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: 'top 15%', scrub: .8 } });
   }
 });
 
