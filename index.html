@@ -62,11 +62,14 @@ main,footer{position:relative;z-index:2}
 .sound.off i{animation:none;transform:scaleY(.15)}
 @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 .nav-right{display:flex;align-items:center;gap:34px}
+.sound-wrap{display:flex;align-items:center}
+.now-playing{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;width:0;margin-right:0}
+.now-playing{opacity:0;visibility:hidden}
+@media(max-width:760px){.now-playing{display:none}}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 3vw;mix-blend-mode:difference;color:#fff}
 .logo{font:800 20px var(--display);letter-spacing:-.02em}
-.logo sup{font-size:10px;font-weight:500}
 .nav ul{display:flex;gap:34px;list-style:none;font:400 13px var(--mono);text-transform:uppercase;letter-spacing:.06em}
 .nav li a{position:relative;display:inline-block;overflow:hidden;height:1.25em;line-height:1.25em}
 .nav li a span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
@@ -88,16 +91,18 @@ section{position:relative}
 .wrap{padding:0 6vw}
 
 /* ---------- hero ---------- */
-.hero{height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3vw 5vh;overflow:hidden}
-.ascii{position:absolute;top:9vh;right:5vw;z-index:-1;margin:0;font:400 calc(min(40vw,560px) / 29)/1 var(--mono);color:var(--fg);white-space:pre;user-select:none;text-shadow:0 0 18px rgba(235,232,218,.25)}
+.hero{height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:center;padding:11vh 3vw 3vh;overflow:hidden}
+.hero-row{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:3vh}
+.hero-row .ascii{align-self:center}
+.ascii{flex-shrink:0;margin:0;font:400 7px/1 var(--mono);color:var(--fg);white-space:pre;user-select:none;text-shadow:0 0 18px rgba(235,232,218,.25)}
 .ascii b{color:var(--acc);font-weight:400}
-.hero-meta{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-bottom:4vh;max-width:760px}
+.hero-meta{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-bottom:2vh;max-width:760px;padding-left:22px;border-left:2px solid var(--acc)}
 .hero-meta p{max-width:720px;font:500 clamp(21px,2.1vw,36px)/1.25 var(--body);letter-spacing:-.01em;color:#d6d3c4}
 .hero-meta p b{color:var(--fg);font-weight:500}
 .hero-title{font:800 clamp(64px,15.2vw,300px)/.82 var(--display);letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap;margin-left:-.04em}
 .hero-title .ch:nth-child(1){}
 .hero-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:3vh;font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-@media(max-width:760px){.hero-meta{flex-direction:column;align-items:flex-start}.ascii{font-size:calc(80vw / 29);right:2vw;top:12vh;opacity:.6}}
+@media(max-width:760px){.hero-meta{flex-direction:column;align-items:flex-start}}
 
 /* ---------- marquee ---------- */
 .marquee{padding:6vh 0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(8,8,10,.6);backdrop-filter:blur(6px)}
@@ -105,7 +110,7 @@ section{position:relative}
 .mq-track{display:flex;flex-shrink:0}
 .mq-item{font:800 clamp(48px,8vw,140px)/1 var(--display);text-transform:uppercase;letter-spacing:-.03em;padding-right:.5em;display:flex;align-items:center;gap:.5em}
 .mq-item .star{color:var(--acc);font-size:.5em}
-.mq-row.outline .mq-item{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.mq-row.outline .mq-item{color:var(--bg);-webkit-text-stroke:3px var(--fg);paint-order:stroke fill}
 .mq-row.outline .mq-item .star{-webkit-text-stroke:0;color:var(--acc2)}
 
 /* ---------- about ---------- */
@@ -127,7 +132,7 @@ section{position:relative}
 .skill:hover::before{opacity:.22}
 .skill:hover{border-color:var(--c,var(--acc))}
 .skill-top{display:flex;justify-content:space-between;font:400 12px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.skill-glyph{font:800 clamp(90px,10vw,170px)/1 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--c,var(--acc));opacity:.9;position:relative}
+.skill-glyph{font:800 clamp(90px,10vw,170px)/1 var(--display);letter-spacing:-.06em;color:#131316;-webkit-text-stroke:3px var(--c,var(--acc));paint-order:stroke fill;opacity:.9;position:relative}
 .skill h3{font:700 clamp(28px,2.6vw,42px)/1 var(--display);letter-spacing:-.02em;position:relative}
 .skill p{font-size:15px;line-height:1.45;color:#a9a698;margin-top:10px;position:relative}
 .skills-bar{position:absolute;bottom:9vh;left:6vw;right:6vw;height:1px;background:var(--line)}
@@ -177,7 +182,7 @@ section{position:relative}
 .contact{padding:24vh 6vw 10vh;min-height:100vh}
 .contact-title{font:800 clamp(44px,8.6vw,180px)/.84 var(--display);letter-spacing:-.055em;text-transform:uppercase;margin-top:5vh}
 .contact-title .acc{color:var(--acc)}
-.contact-title .stroke{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.contact-title .stroke{color:var(--bg);-webkit-text-stroke:4px var(--fg);paint-order:stroke fill}
 .mail{display:inline-block;margin-top:8vh;font:500 clamp(22px,3.4vw,58px)/1.1 var(--display);letter-spacing:-.02em;position:relative;padding-bottom:8px}
 .mail::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--acc);transform-origin:right;transform:scaleX(1);transition:transform .6s cubic-bezier(.7,0,.2,1)}
 .mail:hover::after{transform:scaleX(0)}
@@ -192,7 +197,7 @@ section{position:relative}
 footer{border-top:1px solid var(--line);padding:5vh 3vw 3vh;overflow:hidden}
 .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .foot-row button{background:none;border:0;color:var(--fg);font:inherit;letter-spacing:inherit;text-transform:inherit}
-.foot-big{font:800 clamp(64px,19.5vw,380px)/.95 var(--display);letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap;margin-top:6vh;color:transparent;-webkit-text-stroke:1.5px rgba(235,232,218,.35);text-align:center}
+.foot-big{font:800 clamp(64px,19.5vw,380px)/.95 var(--display);letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap;margin-top:6vh;color:var(--bg);-webkit-text-stroke:3px rgba(235,232,218,.35);paint-order:stroke fill;text-align:center}
 .foot-big .ch{transition:color .3s,-webkit-text-stroke-color .3s}
 .foot-big .ch:hover{color:var(--acc);-webkit-text-stroke-color:var(--acc)}
 
@@ -216,7 +221,7 @@ footer{border-top:1px solid var(--line);padding:5vh 3vw 3vh;overflow:hidden}
 
 <!-- NAV -->
 <header class="nav">
-  <a href="#top" class="logo" data-scroll>liloulap<sup>©</sup></a>
+  <a href="#top" class="logo" data-scroll>liloulap</a>
   <div class="nav-right">
   <ul>
     <li><a href="#about" data-scroll><span>À propos</span><span>À propos</span></a></li>
@@ -225,7 +230,10 @@ footer{border-top:1px solid var(--line);padding:5vh 3vw 3vh;overflow:hidden}
     <li><a href="#serveurs" data-scroll><span>Serveurs</span><span>Serveurs</span></a></li>
     <li><a href="#contact" data-scroll><span>Contact</span><span>Contact</span></a></li>
   </ul>
-  <button class="sound off" id="soundBtn" aria-label="Activer ou couper le son"><i></i><i></i><i></i><i></i></button>
+  <div class="sound-wrap">
+    <span class="now-playing" id="nowPlaying">Now Playing : Windmill Isle - Sonic</span>
+    <button class="sound off" id="soundBtn" aria-label="Activer ou couper le son"><i></i><i></i><i></i><i></i></button>
+  </div>
   </div>
 </header>
 <div class="progress"><i></i></div>
@@ -234,11 +242,13 @@ footer{border-top:1px solid var(--line);padding:5vh 3vw 3vh;overflow:hidden}
 
   <!-- HERO -->
   <section class="hero">
-    <pre class="ascii" id="ascii" aria-hidden="true"></pre>
+    <div class="hero-row">
+      <h1 class="hero-title" id="heroTitle">liloulap</h1>
+      <pre class="ascii" id="ascii" aria-hidden="true"></pre>
+    </div>
     <div class="hero-meta">
       <p class="hero-fade">Dev français. Je fais des bots Discord, des launchers Minecraft et des mods. Cofondateur du Solar SMP, dev junior sur À l'ancienne.</p>
     </div>
-    <h1 class="hero-title" id="heroTitle">liloulap</h1>
     <div class="hero-bottom hero-fade">
       <a href="https://github.com/liloulap66" target="_blank" rel="noopener">github.com/liloulap66</a>
       <span>scroll ↓</span>
@@ -431,7 +441,6 @@ lenis.stop();
 
 document.querySelectorAll('[data-scroll]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
-  playSfx('wosh');
   lenis.scrollTo(a.getAttribute('href'), { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4) });
 }));
 document.getElementById('toTop').onclick = () => lenis.scrollTo(0, { duration: 2.4 });
@@ -511,20 +520,13 @@ const music = new Audio(MEDIA + 'assets_background_music.mp3');
 music.loop = true; music.volume = 0; music.preload = 'auto';
 const sfx = {
   start: Object.assign(new Audio(MEDIA + 'nintendo-game-boy-startup.mp3'), { volume: .45 }),
-  wosh: Object.assign(new Audio(MEDIA + 'wosh.mp3'), { volume: .35 }),
 };
 const MUSIC_VOL = .3;
 let soundOn = false;
 const soundBtn = document.getElementById('soundBtn');
-let lastWosh = 0;
 function playSfx(name) {
   if (!soundOn) return;
   const a = sfx[name];
-  if (name === 'wosh') {
-    const now = performance.now();
-    if (now - lastWosh < 300) return;          // évite les doublons
-    lastWosh = now;
-  }
   a.currentTime = 0; a.play().catch(() => {});
 }
 // petit "tick" de survol, généré en direct (pas de fichier)
@@ -550,10 +552,20 @@ const vol = { v: 0 };
 function fadeMusic(to, d, done) {
   gsap.to(vol, { v: to, duration: d, overwrite: true, onUpdate: () => { music.volume = vol.v; }, onComplete: done });
 }
+// "Now Playing" : visible 5 s quand la musique démarre, puis disparaît
+const np = document.getElementById('nowPlaying');
+function showNowPlaying() {
+  gsap.killTweensOf(np);
+  // le texte s'ouvre (en poussant les liens) puis se referme pour que les liens reviennent
+  const w = np.scrollWidth;
+  gsap.timeline()
+    .fromTo(np, { autoAlpha: 0, width: 0, marginRight: 0 }, { autoAlpha: .9, width: w, marginRight: 14, duration: .6, ease: 'power3.out' })
+    .to(np, { autoAlpha: 0, width: 0, marginRight: 0, duration: .6, ease: 'power3.inOut' }, '+=5');
+}
 function setSound(on) {
   soundOn = on;
   soundBtn.classList.toggle('off', !on);
-  if (on) { music.play().catch(() => {}); fadeMusic(MUSIC_VOL, 2); }
+  if (on) { music.play().then(showNowPlaying).catch(() => {}); fadeMusic(MUSIC_VOL, 2); }
   else fadeMusic(0, .6, () => music.pause());
 }
 soundBtn.addEventListener('click', () => setSound(!soundOn));
@@ -612,7 +624,19 @@ document.addEventListener('visibilitychange', () => {
 })();
 
 /* ---------- hero split ---------- */
-function fitHero(){fitWidth('heroTitle',.94);}
+function fitHero(){
+  // LILOULAP puis un gros # (48 col x 27 lignes) ~2.1x la hauteur du titre
+  // les 5 colonnes vides de chaque côté du # sont rognées avec des marges négatives
+  const h = document.getElementById('heroTitle'), a = document.getElementById('ascii');
+  h.style.fontSize = '100px'; h.style.width = 'max-content';
+  const w = h.getBoundingClientRect().width / 100; h.style.width = '';
+  // titre sur toute la largeur, # centré en dessous (hauteur = 37% de l'écran)
+  const F = Math.min(innerWidth * .94 / w, innerHeight * .3);
+  const hA = Math.max(190, innerHeight * .37);
+  h.style.fontSize = F + 'px';
+  a.style.fontSize = (hA / 27) + 'px';
+  a.style.margin = `${hA * -.04}px 0`;
+}
 fitHero();addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(()=>{fitHero();ScrollTrigger.refresh();});
 const heroChars = splitChars(document.getElementById('heroTitle'));
 gsap.set(heroChars, { yPercent: 115, rotate: 8 });
@@ -735,13 +759,6 @@ document.querySelectorAll('.split-reveal').forEach(el => {
 });
 
 /* ---------- projects stack ---------- */
-/* ---------- wosh au début de chaque section ---------- */
-// le wosh part dès que la section commence à apparaître en bas de l'écran
-// (sauf Serveurs : il part quand le cercle vert s'ouvre)
-// (pas de wosh sur les petites sections : bandeau et À propos)
-[['#skills', 'top bottom'], ['#projects', 'top bottom'],
- ['#serveurs', 'top 70%'], ['#contact', 'top bottom']].forEach(([sel, start]) =>
-  ScrollTrigger.create({ trigger: sel, start, refreshPriority: -1, onEnter: () => playSfx('wosh') }));
 
 const cards = gsap.utils.toArray('.p-card');
 cards.forEach((c, i) => {
