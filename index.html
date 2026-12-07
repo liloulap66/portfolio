@@ -1,1020 +1,784 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil de liloulap</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Courier New', monospace;
-        }
-
-        
-        .custom-cursor {
-            position: fixed;
-            width: 40px;
-            height: 40px;
-            background: url('assets/custom_cursor.png') no-repeat center center;
-            background-size: contain;
-            pointer-events: none;
-            z-index: 9999;
-            transform: translate(-50%, -50%);
-        }
-
-        
-        body:not(.touch-device) {
-            cursor: none;
-        }
-
-        body {
-            background-color: #000;
-            color: #fff;
-            overflow: hidden;
-        }
-
-        .container {
-            width: 100%;
-            height: 100vh;
-            position: relative;
-        }
-
-        #background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .glitch-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
-
-        #hacker-overlay, #snow-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 3;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        
-        .controls {
-            position: fixed;
-            bottom: calc(50% - 240px - 10px);
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-            z-index: 20;
-            background: rgba(0, 0, 0, 0.7);
-            padding: 5px 10px;
-            border-radius: 20px;
-            backdrop-filter: blur(5px);
-        }
-
-        .theme-button {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            background-color: rgba(0, 0, 0, 0.5);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .theme-button:hover {
-            transform: scale(1.1);
-            border-color: rgba(255, 255, 255, 0.8);
-        }
-
-        
-        .volume-control {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .volume-icon {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-            display: flex;
-            color: white;
-        }
-
-        .slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 80px;
-            height: 5px;
-            border-radius: 5px;
-            background: rgba(255, 255, 255, 0.3);
-            outline: none;
-        }
-
-        .slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: white;
-            cursor: pointer;
-        }
-
-        
-        .transparency-control {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .transparency-icon {
-            width: 20px;
-            height: 20px;
-            color: white;
-        }
-
-        
-        .top-controls {
-            position: fixed;
-            bottom: calc(50% - 240px - 60px);
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            z-index: 20;
-            background: rgba(0, 0, 0, 0.7);
-            padding: 8px 12px;
-            border-radius: 20px;
-            backdrop-filter: blur(5px);
-        }
-
-        
-        #profile-block {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 820px;
-            min-height: 332px;
-            background: rgba(0, 0, 0, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 20px;
-            border-radius: 15px;
-            z-index: 20;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            backdrop-filter: blur(10px);
-            opacity: 0;
-            transform-style: preserve-3d;
-            transition: transform 0.5s ease-out;
-            pointer-events: auto;
-        }
-
-        .profile-header {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-        }
-
-        .profile-container {
-            position: relative;
-            width: 150px;
-            height: 150px;
-        }
-
-        .profile-container::after {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            border-radius: 50%;
-            background: radial-gradient(
-                circle at 10px 10px,
-                var(--primary-color, #00CED1) 10%,
-                transparent 15%
-            );
-            animation: orbit 3s linear infinite;
-            z-index: -1;
-            filter: blur(1px);
-            box-shadow: none;
-        }
-
-        .profile-container.fast-orbit::after {
-            animation: fast-orbit 0.5s linear forwards;
-        }
-
-        .profile-picture {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            cursor: pointer;
-            pointer-events: auto;
-            opacity: 1 !important;
-        }
-
-        .profile-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .name-and-badges {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        
-        #profile-name {
-            font-family: 'Courier New', monospace;
-            font-size: 32px;
-            font-weight: bold;
-            letter-spacing: 3px;
-            color: #fff;
-            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
-            opacity: 1 !important;
-        }
-
-        .badge-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .badge-container {
-            position: relative;
-            pointer-events: auto;
-            opacity: 1 !important;
-        }
-
-        .badge-container .tooltip {
-            visibility: hidden;
-            width: 120px;
-            background-color: rgba(0, 0, 0, 0.8);
-            color: #fff;
-            text-align: center;
-            border-radius: 6px;
-            padding: 5px 0;
-            position: absolute;
-            z-index: 100;
-            bottom: 125%;
-            left: 50%;
-            margin-left: -60px;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .badge-container:hover .tooltip {
-            visibility: visible;
-            opacity: 1 !important;
-        }
-
-        .badge-box {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 2px;
-            border-radius: 15px;
-            display: inline-block;
-        }
-
-        .badge-box-inner {
-            background: rgba(0, 0, 0, 0.5);
-            padding: 5px;
-            border-radius: 12px;
-            display: flex;
-            gap: 8px;
-            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
-        }
-
-        .badge {
-            width: 22px;
-            height: 22px;
-            transition: transform 0.3s;
-            pointer-events: auto;
-            opacity: 1 !important;
-        }
-
-        .badge:hover {
-            transform: scale(1.2);
-        }
-
-        #profile-bio {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 18px;
-            line-height: 1.5;
-            margin-bottom: 10px;
-            opacity: 1 !important;
-        }
-
-        .bio-separator {
-            width: 100%;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.2);
-            margin: 20px 0;
-            opacity: 1 !important;
-        }
-
-        .profile-footer {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            width: 100%;
-            margin-top: auto;
-        }
-
-        .visitor-counter {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 14px;
-            align-self: flex-start;
-            position: relative;
-            pointer-events: auto;
-            opacity: 1 !important;
-        }
-
-        .visitor-icon {
-            width: 18px;
-            height: 18px;
-            color: white;
-            opacity: 1 !important;
-        }
-
-        .visitor-counter .tooltip {
-            visibility: hidden;
-            width: 120px;
-            background-color: rgba(0, 0, 0, 0.8);
-            color: #fff;
-            text-align: center;
-            border-radius: 6px;
-            padding: 5px 0;
-            position: absolute;
-            z-index: 100;
-            top: -35px;
-            left: 50%;
-            margin-left: -60px;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .visitor-counter:hover .tooltip {
-            visibility: visible;
-            opacity: 1 !important;
-        }
-
-        #visitor-count {
-            opacity: 1 !important;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 0;
-            pointer-events: auto;
-            opacity: 1 !important;
-        }
-
-        .social-icon {
-            width: 36px;
-            height: 36px;
-            transition: transform 0.3s ease;
-            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
-            pointer-events: auto;
-            opacity: 1 !important;
-        }
-
-        .social-icon:hover {
-            transform: scale(1.4) rotateY(15deg);
-        }
-
-        
-        #skills-block {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 820px;
-            min-height: 332px;
-            background: rgba(0, 0, 0, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 20px;
-            border-radius: 15px;
-            z-index: 20;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            backdrop-filter: blur(10px);
-            transform-style: preserve-3d;
-            transition: transform 0.5s ease-out;
-        }
-
-        .skills-title {
-            text-align: center;
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        .skill {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .skill-name {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .skill-icon {
-            width: 22px;
-            height: 22px;
-            margin-right: 8px;
-        }
-
-        .skill-bar-container {
-            height: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .skill-bar {
-            height: 100%;
-            border-radius: 5px;
-            width: 0%;
-            transition: width 2s;
-        }
-
-        #SysAdmin-bar {
-            background: linear-gradient(90deg, #ff6b6b, #ff9f9f);
-        }
-
-        #java-bar {
-            background: linear-gradient(90deg, #fff5df, #fff5df);
-        }
-
-        #nodejs-bar {
-            background: linear-gradient(90deg, #1a9142, #1a9142);
-        }
-
-        #php-bar {
-            background: linear-gradient(90deg, #4c2797, #4c2797);
-        }
-
-        #python-bar {
-            background: linear-gradient(90deg, #fff200, #fff200);
-        }
-
-        
-        #results-button-container {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 20;
-        }
-
-        #results-theme {
-            background: rgba(0, 0, 0, 0.7);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 8px 15px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-            backdrop-filter: blur(5px);
-            transition: all 0.3s;
-        }
-
-        #results-theme:hover {
-            background: rgba(0, 0, 0, 0.9);
-            border-color: rgba(255, 255, 255, 0.8);
-        }
-
-        #results-hint {
-            position: absolute;
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
-            padding: 8px 12px;
-            border-radius: 10px;
-            font-size: 12px;
-            width: 180px;
-            text-align: center;
-            pointer-events: none;
-            z-index: 25;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        #results-hint::before {
-            content: '';
-            position: absolute;
-            top: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-width: 0 10px 10px 10px;
-            border-style: solid;
-            border-color: transparent transparent rgba(0, 0, 0, 0.8) transparent;
-        }
-
-        
-        .home-theme #profile-block,
-        .home-theme #skills-block {
-            border-color: rgba(0, 195, 255, 0.5);
-        }
-
-        .hacker-theme #profile-block,
-        .hacker-theme #skills-block {
-            border-color: rgba(0, 255, 0, 0.5);
-        }
-
-        .rain-theme #profile-block,
-        .rain-theme #skills-block {
-            border-color: rgba(100, 149, 237, 0.5);
-        }
-
-        .anime-theme #profile-block,
-        .anime-theme #skills-block {
-            border-color: rgba(255, 0, 255, 0.5);
-        }
-
-        .car-theme #profile-block,
-        .car-theme #skills-block {
-            border-color: rgba(255, 165, 0, 0.5);
-        }
-
-        
-        .glitch {
-            animation: glitch 0.2s ease-in-out;
-        }
-
-        @keyframes glitch {
-            0% {
-                transform: translate(0);
-            }
-            20% {
-                transform: translate(-2px, 2px);
-            }
-            40% {
-                transform: translate(-2px, -2px);
-            }
-            60% {
-                transform: translate(2px, 2px);
-            }
-            80% {
-                transform: translate(2px, -2px);
-            }
-            100% {
-                transform: translate(0);
-            }
-        }
-
-        @keyframes orbit {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes fast-orbit {
-            0% {
-                transform: rotate(0deg);
-            }
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        
-        .cursor-trail {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-        }
-
-        .cursor-trail-dot {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            background-color: rgba(255, 255, 255, 0.8);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: opacity 0.3s ease;
-        }
-
-        
-        #start-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background: rgba(0, 0, 0, 0.9);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 30;
-            cursor: pointer;
-        }
-
-        #start-text {
-            font-family: 'Courier New', monospace;
-            font-size: 24px;
-            color: #fff;
-            text-align: center;
-        }
-
-        
-        @media (max-width: 430px) {
-            
-            #profile-block, #skills-block {
-                width: 90vw;
-                max-width: 350px;
-                min-height: 280px;
-                padding: 15px;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-            }
-
-            .profile-header {
-                flex-direction: column;
-                align-items: center;
-                gap: 10px;
-            }
-
-            .profile-container {
-                width: 120px;
-                height: 120px;
-            }
-
-            .profile-picture {
-                width: 120px;
-                height: 120px;
-            }
-
-            .profile-info {
-                align-items: center;
-                text-align: center;
-            }
-
-            .name-and-badges {
-                flex-direction: column;
-                align-items: center;
-                gap: 8px;
-            }
-
-            #profile-name {
-                font-size: 24px;
-                letter-spacing: 2px;
-            }
-
-            .badge-group {
-                justify-content: center;
-                gap: 6px;
-            }
-
-            .badge {
-                width: 18px;
-                height: 18px;
-            }
-
-            .badge-container .tooltip {
-                width: 100px;
-                font-size: 12px;
-                margin-left: -50px;
-                bottom: 110%;
-            }
-
-            #profile-bio {
-                font-size: 14px;
-                line-height: 1.4;
-            }
-
-            .bio-separator {
-                margin: 15px 0;
-            }
-
-            .social-links {
-                gap: 10px;
-                justify-content: center;
-            }
-
-            .social-icon {
-                width: 32px;
-                height: 32px;
-            }
-
-            .visitor-counter {
-                font-size: 12px;
-                padding: 6px 12px;
-                align-self: center;
-            }
-
-            .visitor-icon {
-                width: 16px;
-                height: 16px;
-            }
-
-            .visitor-counter .tooltip {
-                width: 100px;
-                font-size: 12px;
-                margin-left: -50px;
-                top: -30px;
-            }
-
-            .skills-title {
-                font-size: 18px;
-                margin-bottom: 10px;
-            }
-
-            .skill-icon {
-                width: 18px;
-                height: 18px;
-            }
-
-            .skill-name span {
-                font-size: 14px;
-            }
-
-            
-            .controls {
-                bottom: 20px;
-                gap: 8px;
-                padding: 5px 8px;
-            }
-
-            .theme-button {
-                width: 28px;
-                height: 28px;
-                font-size: 12px;
-            }
-
-            
-            .top-controls {
-                bottom: 70px;
-                gap: 10px;
-                padding: 6px 10px;
-            }
-
-            .volume-control, .transparency-control {
-                gap: 6px;
-            }
-
-            .volume-icon, .transparency-icon {
-                width: 18px;
-                height: 18px;
-            }
-
-            .slider {
-                width: 60px;
-                height: 4px;
-            }
-
-            .slider::-webkit-slider-thumb {
-                width: 10px;
-                height: 10px;
-            }
-
-            
-            #results-button-container {
-                top: 10px;
-            }
-
-            #results-theme {
-                padding: 6px 12px;
-                font-size: 12px;
-            }
-
-            #results-hint {
-                width: 150px;
-                font-size: 10px;
-                padding: 6px 10px;
-            }
-
-            
-            #start-text {
-                font-size: 18px;
-                padding: 0 20px;
-            }
-        }
-    </style>
-    <link href="https://fonts.googleapis.com/css2?family=Retro+Gaming&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>liloulap</title>
+<meta name="description" content="Portfolio de liloulap : bots Discord, launchers, mods et jeux web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Space+Grotesk:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080a;
+  --bg2:#111114;
+  --fg:#ebe8da;
+  --muted:#77756b;
+  --line:rgba(235,232,218,.12);
+  --acc:#c6ff2e;
+  --acc2:#8a6bff;
+  --display:'Syne',sans-serif;
+  --body:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html.lenis{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+@media (hover:hover){body,a,button{cursor:none}}
+
+/* ---------- grain ---------- */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-6%)}60%{transform:translate(-3%,5%)}80%{transform:translate(6%,2%)}100%{transform:translate(0,0)}}
+
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:2}
+
+/* ---------- cursor ---------- */
+.cursor,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:300;border-radius:50%;mix-blend-mode:difference}
+.cursor{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
+.cursor-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid #fff;transition:width .25s,height .25s,margin .25s,opacity .25s}
+.cursor-ring.is-hover{width:56px;height:56px;margin:-28px 0 0 -28px}
+.cursor-ring.is-down{width:26px;height:26px;margin:-13px 0 0 -13px}
+@media (hover:none){.cursor,.cursor-ring{display:none}}
+
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:200;background:var(--acc);color:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:3vw;clip-path:inset(0 0 0 0)}
+.loader-top{display:flex;justify-content:space-between;font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.loader-num{font:800 clamp(100px,21vw,380px)/.8 var(--display);letter-spacing:-.05em;align-self:flex-end}
+.loader-bar{position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--bg)}
+.loader-enter{position:absolute;left:3vw;top:38%;display:flex;gap:12px;opacity:0;pointer-events:none}
+.loader-enter button{font:500 14px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:18px 28px;border-radius:99px;border:1.5px solid var(--bg);background:transparent;color:var(--bg);transition:background .3s,color .3s}
+.loader-enter button:first-child,.loader-enter button:hover{background:var(--bg);color:var(--acc)}
+.loader-enter button:first-child:hover{background:transparent;color:var(--bg)}
+.sound{display:flex;align-items:flex-end;gap:3px;height:14px;background:none;border:0;color:#fff;padding:0 4px}
+.sound i{width:2px;height:100%;background:currentColor;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.sound i:nth-child(2){animation-delay:-.3s}.sound i:nth-child(3){animation-delay:-.6s}.sound i:nth-child(4){animation-delay:-.15s}
+.sound.off i{animation:none;transform:scaleY(.15)}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.nav-right{display:flex;align-items:center;gap:34px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 3vw;mix-blend-mode:difference;color:#fff}
+.logo{font:800 20px var(--display);letter-spacing:-.02em}
+.logo sup{font-size:10px;font-weight:500}
+.nav ul{display:flex;gap:34px;list-style:none;font:400 13px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.nav li a{position:relative;display:inline-block;overflow:hidden;height:1.25em;line-height:1.25em}
+.nav li a span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.nav li a span:last-child{position:absolute;top:100%;left:0}
+.nav li a:hover span{transform:translateY(-100%)}
+@media(max-width:760px){.nav ul{display:none}}
+
+.progress{position:fixed;right:3vw;top:50%;transform:translateY(-50%);z-index:50;width:2px;height:140px;background:var(--line);mix-blend-mode:difference}
+.progress i{position:absolute;inset:0;background:#fff;transform-origin:top;transform:scaleY(0)}
+@media(max-width:760px){.progress{display:none}}
+
+/* ---------- generic ---------- */
+section{position:relative}
+.label{font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:12px}
+.label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.word{display:inline-block;white-space:nowrap}
+.chw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}
+.ch{display:inline-block;will-change:transform}
+.wrap{padding:0 6vw}
+
+/* ---------- hero ---------- */
+.hero{height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3vw 5vh;overflow:hidden}
+.ascii{position:absolute;top:9vh;right:5vw;z-index:-1;margin:0;font:400 calc(min(40vw,560px) / 29)/1 var(--mono);color:var(--fg);white-space:pre;user-select:none;text-shadow:0 0 18px rgba(235,232,218,.25)}
+.ascii b{color:var(--acc);font-weight:400}
+.hero-meta{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-bottom:4vh;max-width:760px}
+.hero-meta p{max-width:720px;font:500 clamp(21px,2.1vw,36px)/1.25 var(--body);letter-spacing:-.01em;color:#d6d3c4}
+.hero-meta p b{color:var(--fg);font-weight:500}
+.hero-title{font:800 clamp(64px,15.2vw,300px)/.82 var(--display);letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap;margin-left:-.04em}
+.hero-title .ch:nth-child(1){}
+.hero-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:3vh;font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+@media(max-width:760px){.hero-meta{flex-direction:column;align-items:flex-start}.ascii{font-size:calc(80vw / 29);right:2vw;top:12vh;opacity:.6}}
+
+/* ---------- marquee ---------- */
+.marquee{padding:6vh 0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(8,8,10,.6);backdrop-filter:blur(6px)}
+.mq-row{display:flex;width:max-content;white-space:nowrap;will-change:transform}
+.mq-track{display:flex;flex-shrink:0}
+.mq-item{font:800 clamp(48px,8vw,140px)/1 var(--display);text-transform:uppercase;letter-spacing:-.03em;padding-right:.5em;display:flex;align-items:center;gap:.5em}
+.mq-item .star{color:var(--acc);font-size:.5em}
+.mq-row.outline .mq-item{color:transparent;-webkit-text-stroke:1.5px var(--fg)}
+.mq-row.outline .mq-item .star{-webkit-text-stroke:0;color:var(--acc2)}
+
+/* ---------- about ---------- */
+.about{padding:22vh 6vw 18vh}
+.about-text{font:500 clamp(30px,4.6vw,78px)/1.08 var(--display);letter-spacing:-.025em;margin-top:5vh;max-width:1500px}
+.about-text .w{display:inline-block;opacity:.12;margin-right:.22em}
+.about-text .hl{color:var(--acc)}
+.about-text .em{font-style:normal;color:var(--acc2)}
+
+/* ---------- skills (horizontal) ---------- */
+.skills{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:var(--bg2)}
+.skills-head{position:absolute;top:12vh;left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:flex-end}
+.skills-head h2{font:800 clamp(40px,6vw,100px)/.9 var(--display);letter-spacing:-.04em;text-transform:uppercase}
+.skills-count{font:500 14px var(--mono);color:var(--muted)}
+.skills-count b{color:var(--acc);font-weight:500}
+.h-track{display:flex;gap:2.2vw;padding:0 6vw;margin-top:14vh;will-change:transform}
+.skill{flex-shrink:0;width:clamp(260px,26vw,420px);height:clamp(340px,52vh,520px);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0));transition:border-color .4s}
+.skill::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--c,var(--acc)) 0%,transparent 55%);opacity:0;transition:opacity .5s;mix-blend-mode:screen}
+.skill:hover::before{opacity:.22}
+.skill:hover{border-color:var(--c,var(--acc))}
+.skill-top{display:flex;justify-content:space-between;font:400 12px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.skill-glyph{font:800 clamp(90px,10vw,170px)/1 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--c,var(--acc));opacity:.9;position:relative}
+.skill h3{font:700 clamp(28px,2.6vw,42px)/1 var(--display);letter-spacing:-.02em;position:relative}
+.skill p{font-size:15px;line-height:1.45;color:#a9a698;margin-top:10px;position:relative}
+.skills-bar{position:absolute;bottom:9vh;left:6vw;right:6vw;height:1px;background:var(--line)}
+.skills-bar i{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- projects ---------- */
+.projects{padding:20vh 6vw 10vh}
+.projects-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10vh;gap:30px;flex-wrap:wrap}
+.big-h{font:800 clamp(56px,11vw,200px)/.85 var(--display);letter-spacing:-.05em;text-transform:uppercase}
+.projects-head p{max-width:340px;color:#a9a698;line-height:1.5}
+.p-card{position:sticky;top:12vh;height:76vh;min-height:520px;border-radius:28px;margin-bottom:8vh;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;background:var(--bg2);border:1px solid var(--line);transform-origin:center top;will-change:transform}
+.p-info{padding:clamp(24px,3.2vw,56px);display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+.p-idx{font:400 13px var(--mono);color:var(--muted);letter-spacing:.1em;display:flex;justify-content:space-between}
+.p-idx .status{color:var(--c)}
+.p-info h3{font:800 clamp(44px,6vw,110px)/.88 var(--display);letter-spacing:-.05em;text-transform:uppercase}
+.p-info p{font-size:clamp(15px,1.2vw,19px);line-height:1.5;color:#bdbaab;max-width:460px;margin-top:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tags span{font:400 12px var(--mono);border:1px solid var(--line);border-radius:99px;padding:7px 14px;text-transform:uppercase;letter-spacing:.06em}
+.p-link{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font:500 14px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
+.p-link i{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--c);color:var(--bg);font-style:normal;transition:transform .4s}
+.p-link:hover i{transform:rotate(-45deg)}
+.p-visual{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c) 35%,transparent),transparent 65%),#0c0c0f}
+.p-visual .grid{position:absolute;inset:-50%;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;transform:perspective(600px) rotateX(60deg);animation:gridmove 4s linear infinite}
+@keyframes gridmove{to{background-position:0 48px}}
+.p-visual .orb{position:absolute;left:50%;top:50%;width:52%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,var(--c),transparent 40%,var(--c) 70%,transparent);filter:blur(30px);opacity:.8;animation:spin 8s linear infinite}
+.p-visual .glyph{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(80px,12vw,220px)/1 var(--display);color:var(--fg);mix-blend-mode:overlay;letter-spacing:-.06em}
+.p-visual .code{position:absolute;left:8%;bottom:8%;font:400 12px/1.7 var(--mono);color:color-mix(in srgb,var(--c) 80%,white);opacity:.85;white-space:pre}
+@media(max-width:860px){.p-card{grid-template-columns:1fr;grid-template-rows:1.3fr 1fr;height:84vh;top:8vh}}
+
+/* ---------- servers ---------- */
+.beyond{height:100vh;overflow:hidden;display:flex;align-items:center}
+.beyond-circle{position:absolute;inset:0;background:var(--acc);clip-path:circle(0% at 50% 50%)}
+.beyond-inner{position:relative;width:100%;padding:0 6vw;color:var(--bg);z-index:2}
+.beyond-inner .label{color:var(--bg);margin-bottom:5vh}
+.beyond-inner .label::before{background:var(--bg);box-shadow:none}
+.srv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3vw;padding:3.5vh 0;border-top:1.5px solid rgba(8,8,10,.25)}
+.srv:last-child{border-bottom:1.5px solid rgba(8,8,10,.25)}
+.srv img{width:clamp(56px,6vw,96px);height:clamp(56px,6vw,96px);border-radius:24%;background:rgba(8,8,10,.15);object-fit:cover}
+.srv-name{font:800 clamp(34px,5.6vw,110px)/.95 var(--display);letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap}
+.srv-role{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-top:10px;display:flex;gap:18px;flex-wrap:wrap}
+.srv-role b{background:var(--bg);color:var(--acc);padding:4px 10px;border-radius:99px;font-weight:500}
+.srv-join{font:500 14px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:20px 30px;border-radius:99px;background:var(--bg);color:var(--acc);white-space:nowrap;transition:transform .3s}
+.srv-join:hover{transform:scale(1.06)}
+@media(max-width:760px){.srv{grid-template-columns:auto 1fr}.srv-join{grid-column:1/-1;text-align:center}}
+
+/* ---------- contact ---------- */
+.contact{padding:24vh 6vw 10vh;min-height:100vh}
+.contact-title{font:800 clamp(44px,8.6vw,180px)/.84 var(--display);letter-spacing:-.055em;text-transform:uppercase;margin-top:5vh}
+.contact-title .acc{color:var(--acc)}
+.contact-title .stroke{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.mail{display:inline-block;margin-top:8vh;font:500 clamp(22px,3.4vw,58px)/1.1 var(--display);letter-spacing:-.02em;position:relative;padding-bottom:8px}
+.mail::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--acc);transform-origin:right;transform:scaleX(1);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.mail:hover::after{transform:scaleX(0)}
+.socials{display:flex;flex-wrap:wrap;gap:14px;margin-top:8vh}
+.mag{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:22px 34px;border:1px solid var(--line);border-radius:99px;font:500 14px var(--mono);text-transform:uppercase;letter-spacing:.08em;position:relative;overflow:hidden;will-change:transform}
+.mag em{font-style:normal;position:relative;z-index:2;transition:color .4s}
+.mag::before{content:"";position:absolute;left:0;right:0;top:100%;height:100%;background:var(--acc);border-radius:50% 50% 0 0;transition:top .5s cubic-bezier(.7,0,.2,1),border-radius .5s}
+.mag:hover::before{top:0;border-radius:0}
+.mag:hover em{color:var(--bg)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:5vh 3vw 3vh;overflow:hidden}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.foot-row button{background:none;border:0;color:var(--fg);font:inherit;letter-spacing:inherit;text-transform:inherit}
+.foot-big{font:800 clamp(64px,19.5vw,380px)/.95 var(--display);letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap;margin-top:6vh;color:transparent;-webkit-text-stroke:1.5px rgba(235,232,218,.35);text-align:center}
+.foot-big .ch{transition:color .3s,-webkit-text-stroke-color .3s}
+.foot-big .ch:hover{color:var(--acc);-webkit-text-stroke-color:var(--acc)}
+
+@media (prefers-reduced-motion:reduce){.grain,.p-visual .grid{animation:none}}
+</style>
 </head>
-<body class="home-theme" onload="initMedia()">
-    
-    <div class="custom-cursor"></div>
+<body>
 
-    
-    <div id="start-screen">
-        <div id="start-text"></div>
+<div class="grain"></div>
+<canvas id="stars"></canvas>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<!-- LOADER -->
+<div class="loader">
+  <div class="loader-top"><span>liloulap</span><span></span></div>
+  <div class="loader-num"><span id="ln">0</span>%</div>
+  <div class="loader-bar"></div>
+  <div class="loader-enter"><button data-sound="1">Entrer avec le son</button><button data-sound="0">Sans le son</button></div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#top" class="logo" data-scroll>liloulap<sup>©</sup></a>
+  <div class="nav-right">
+  <ul>
+    <li><a href="#about" data-scroll><span>À propos</span><span>À propos</span></a></li>
+    <li><a href="#skills" data-scroll><span>Stack</span><span>Stack</span></a></li>
+    <li><a href="#projects" data-scroll><span>Projets</span><span>Projets</span></a></li>
+    <li><a href="#serveurs" data-scroll><span>Serveurs</span><span>Serveurs</span></a></li>
+    <li><a href="#contact" data-scroll><span>Contact</span><span>Contact</span></a></li>
+  </ul>
+  <button class="sound off" id="soundBtn" aria-label="Activer ou couper le son"><i></i><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div class="progress"><i></i></div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <pre class="ascii" id="ascii" aria-hidden="true"></pre>
+    <div class="hero-meta">
+      <p class="hero-fade">Dev français. Je fais des bots Discord, des launchers Minecraft et des mods. Cofondateur du Solar SMP, dev junior sur À l'ancienne.</p>
+    </div>
+    <h1 class="hero-title" id="heroTitle">liloulap</h1>
+    <div class="hero-bottom hero-fade">
+      <a href="https://github.com/liloulap66" target="_blank" rel="noopener">github.com/liloulap66</a>
+      <span>scroll ↓</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section class="marquee">
+    <div class="mq-row" data-dir="1">
+      <div class="mq-track">
+        <span class="mq-item">Bots Discord <span class="star">#</span></span><span class="mq-item">Launchers <span class="star">#</span></span><span class="mq-item">Mods <span class="star">#</span></span><span class="mq-item">Jeux web <span class="star">#</span></span>
+      </div>
+    </div>
+    <div class="mq-row outline" data-dir="-1">
+      <div class="mq-track">
+        <span class="mq-item">JavaScript <span class="star">/</span></span><span class="mq-item">React <span class="star">/</span></span><span class="mq-item">Python <span class="star">/</span></span><span class="mq-item">Java <span class="star">/</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="label">01 / à propos</div>
+    <p class="about-text" id="aboutText">Moi c'est <span class="hl">liloulap.</span> Je code surtout en <span class="em">JavaScript,</span> des bots, des launchers, des mods. Je gère le <span class="hl">Solar SMP,</span> que j'ai cofondé, et je suis dev junior sur <span class="hl">À l'ancienne.</span> Le reste du temps je joue ou j'écoute de la musique.</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="skills-head">
+      <div>
+        <div class="label" style="margin-bottom:2vh">02 / stack</div>
+        <h2>Ce que j'utilise</h2>
+      </div>
+      <div class="skills-count"><b id="skCur">01</b> / 10</div>
+    </div>
+    <div class="h-track" id="hTrack">
+      <article class="skill" style="--c:#f7df1e"><div class="skill-top"><span>001</span><span>Langage</span></div><div class="skill-glyph">JS</div><div><h3>JavaScript</h3><p>Celui que j'utilise le plus.</p></div></article>
+      <article class="skill" style="--c:#61dafb"><div class="skill-top"><span>002</span><span>Librairie</span></div><div class="skill-glyph">⚛</div><div><h3>React</h3><p>Pour les interfaces.</p></div></article>
+      <article class="skill" style="--c:#ff6b35"><div class="skill-top"><span>003</span><span>Markup</span></div><div class="skill-glyph">&lt;/&gt;</div><div><h3>HTML5</h3><p>La base.</p></div></article>
+      <article class="skill" style="--c:#2f9bff"><div class="skill-top"><span>004</span><span>Style</span></div><div class="skill-glyph">{ }</div><div><h3>CSS3</h3><p>Mise en page, animations.</p></div></article>
+      <article class="skill" style="--c:#ffd43b"><div class="skill-top"><span>005</span><span>Langage</span></div><div class="skill-glyph">Py</div><div><h3>Python</h3><p>Scripts et petits outils.</p></div></article>
+      <article class="skill" style="--c:#f89820"><div class="skill-top"><span>006</span><span>Langage</span></div><div class="skill-glyph">Jv</div><div><h3>Java</h3><p>Un peu, côté jeux.</p></div></article>
+      <article class="skill" style="--c:#8892ff"><div class="skill-top"><span>007</span><span>Backend</span></div><div class="skill-glyph">php</div><div><h3>PHP</h3><p>Côté serveur.</p></div></article>
+      <article class="skill" style="--c:#00c2d1"><div class="skill-top"><span>008</span><span>Base de données</span></div><div class="skill-glyph">SQL</div><div><h3>MySQL</h3><p>Bases de données.</p></div></article>
+      <article class="skill" style="--c:#f1502f"><div class="skill-top"><span>009</span><span>Outil</span></div><div class="skill-glyph">git</div><div><h3>Git</h3><p>Pour ne rien perdre.</p></div></article>
+      <article class="skill" style="--c:#c6ff2e"><div class="skill-top"><span>010</span><span>Plateforme</span></div><div class="skill-glyph">GH</div><div><h3>GitHub</h3><p>Tous mes repos sont là.</p></div></article>
+    </div>
+    <div class="skills-bar"><i></i></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="projects-head">
+      <div>
+        <div class="label" style="margin-bottom:3vh">03 / projets</div>
+        <h2 class="big-h split-reveal">Projets</h2>
+      </div>
+      <p>Des trucs finis, d'autres pas encore.</p>
     </div>
 
-    <div class="container">
-        
-        <video id="background" autoplay loop muted playsinline webkit-playsinline>
-            <source src="assets/background.mp4" type="video/mp4">
-        </video>
-
-        
-        <div class="glitch-overlay"></div>
-        <div id="hacker-overlay" class="hidden">
-            
+    <article class="p-card" style="--c:#c6ff2e">
+      <div class="p-info">
+        <div class="p-idx"><span>01 / 05</span><span class="status">en pause</span></div>
+        <div>
+          <h3>Woob2K</h3>
+          <p>Un jeu web en 3D pensé aussi comme activité Discord. Le projet est en pause et le repo reste privé.</p>
+          <div class="tags"><span>3D</span><span>Web game</span><span>Discord Activity</span></div>
         </div>
-        <div id="snow-overlay" class="hidden">
-            
+        <span class="p-link"><i>‖</i> En pause</span>
+      </div>
+      <div class="p-visual"><div class="grid"></div><div class="glyph">W2K</div></div>
+    </article>
+
+    <article class="p-card" style="--c:#8a6bff">
+      <div class="p-info">
+        <div class="p-idx"><span>02 / 05</span><span class="status">JavaScript</span></div>
+        <div>
+          <h3>Bot Modulable</h3>
+          <p>Un bot Discord découpé en modules : commandes, events, plugins. Tu ajoutes un fichier et c'est chargé, sans toucher au reste.</p>
+          <div class="tags"><span>Node</span><span>Discord</span><span>Plugins</span></div>
         </div>
+        <a class="p-link" href="https://github.com/liloulap66/Bot-Modulable" target="_blank" rel="noopener" data-hover="CODE"><i>↗</i> Voir sur GitHub</a>
+      </div>
+      <div class="p-visual"><div class="grid"></div><div class="glyph">/bot</div></div>
+    </article>
 
-
-        <div id="profile-block">
-            <div class="profile-header">
-                <div class="profile-container">
-                    <img src="assets/profil.png" alt="Profile" class="profile-picture">
-                </div>
-                <div class="profile-info">
-                    <div class="name-and-badges">
-                        <div id="profile-name">liloulap</div>
-                        <div class="badge-box">
-                            <div class="badge-box-inner">
-                                <div class="badge-group">
-                                    <div class="badge-container">
-                                        <img src="assets/developer.png" alt="Dévelopeur" class="badge">
-                                        <span class="tooltip">ADMINISTRATEUR du Solar SMP et Dévelopeur Junior chez a l'anciene</span>
-                                    </div>
-                                    <div class="badge-container">
-                                        <img src="assets/youtube.png" alt="Youtube" class="badge">
-                                        <span class="tooltip">Youtubeur/Streamer</span>
-                                    </div>
-                                    <div class="badge-container">
-                                        <img src="assets/discord.png" alt="discord" class="badge">
-                                        <span class="tooltip">liloulap sur discord</span>
-                                    </div>
-                                    <div class="badge-container">
-                                        <img src="assets/linux.png" alt="linux" class="badge">
-                                        <span class="tooltip">utilisateur de linux : cachy os</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="profile-bio"></div>
-                </div>
-            </div>
-
-            <div class="bio-separator"></div>
-
-            <div class="profile-footer">
-
-                <div class="social-links">
-                    <a href="https://discord.gg/UG9WdejF9V" target="_blank">
-                        <img src="assets/discord.png" alt="Discord server" class="social-icon">
-                    </a>
-                    <a href="https://github.com/liloulap66" target="_blank">
-                        <img src="assets/github.png" alt="GitHub" class="social-icon">
-                    </a>
-                    <a href="https://www.youtube.com/@liloulap" target="_blank">
-                        <img src="assets/youtube.png" alt="YouTube" class="social-icon">
-                    </a>
-                    <a href="https://twitch.tv/liloulap" target="_blank">
-                        <img src="assets/twitch.png" alt="Twitch" class="social-icon">
-                    </a>
-                </div>
-
-
-                <div class="visitor-counter">
-                    <svg class="visitor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                    </svg>
-                    <span id="visitor-count">815</span>
-                    <span class="tooltip">Nombre d'abonnés</span>
-                </div>
-            </div>
+    <article class="p-card" style="--c:#ff4d8d">
+      <div class="p-info">
+        <div class="p-idx"><span>03 / 05</span><span class="status">JavaScript</span></div>
+        <div>
+          <h3>Controly&shy;bot</h3>
+          <p>Une interface qui ressemble à Discord pour gérer ton bot sans ouvrir le code.</p>
+          <div class="tags"><span>GUI</span><span>Discord-like</span><span>Dashboard</span></div>
         </div>
+        <a class="p-link" href="https://github.com/liloulap66/controlybot" target="_blank" rel="noopener" data-hover="CODE"><i>↗</i> Voir sur GitHub</a>
+      </div>
+      <div class="p-visual"><div class="grid"></div><div class="glyph">GUI</div></div>
+    </article>
 
-
-        <div id="skills-block" class="hidden">
-            <h2 class="skills-title">Mes compétences</h2>
-            <div class="skill">
-                <div class="skill-name">
-                    <img src="assets/SysAdmin.png" alt="SysAdmin" class="skill-icon">
-                    <span>SysAdmin</span>
-                    <span>90%</span>
-                </div>
-                <div class="skill-bar-container">
-                    <div id="SysAdmin-bar" class="skill-bar"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <div class="skill-name">
-                    <img src="assets/java.png" alt="Java" class="skill-icon">
-                    <span>java</span>
-                    <span>75%</span>
-                </div>
-                <div class="skill-bar-container">
-                    <div id="java-bar" class="skill-bar"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <div class="skill-name">
-                    <img src="assets/nodejs.png" alt="nodejs" class="skill-icon">
-                    <span>Node.JS</span>
-                    <span>80%</span>
-                </div>
-                <div class="skill-bar-container">
-                    <div id="nodejs-bar" class="skill-bar"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <div class="skill-name">
-                    <img src="assets/php.png" alt="php" class="skill-icon">
-                    <span>php</span>
-                    <span>50%</span>
-                </div>
-                <div class="skill-bar-container">
-                    <div id="php-bar" class="skill-bar"></div>
-                </div>
-            </div>
-            <div class="skill">
-                <div class="skill-name">
-                    <img src="assets/python.png" alt="python" class="skill-icon">
-                    <span>python</span>
-                    <span>95%</span>
-                </div>
-                <div class="skill-bar-container">
-                    <div id="python-bar" class="skill-bar"></div>
-                </div>
-            </div>
+    <article class="p-card" style="--c:#2fd4ff">
+      <div class="p-info">
+        <div class="p-idx"><span>04 / 05</span><span class="status">Mod</span></div>
+        <div>
+          <h3>Nomori MP</h3>
+          <p>Un mod qui ajoute le multi à Nomori. Il y a aussi NomoriMenu, un mod menu pour le speedrun.</p>
+          <div class="tags"><span>Multiplayer</span><span>Modding</span><span>Speedrun</span></div>
         </div>
+        <a class="p-link" href="https://github.com/liloulap66/Nomori-Multiplayer-Mod" target="_blank" rel="noopener" data-hover="CODE"><i>↗</i> Voir sur GitHub</a>
+      </div>
+      <div class="p-visual"><div class="grid"></div><div class="glyph">MP</div></div>
+    </article>
 
-
-        <div id="results-button-container">
-            <button id="results-theme">Compétences</button>
-            <div id="results-hint" class="hidden">Recliquez pour retourner au magnifique profil</div>
+    <article class="p-card" style="--c:#ffb02e">
+      <div class="p-info">
+        <div class="p-idx"><span>05 / 05</span><span class="status">JavaScript</span></div>
+        <div>
+          <h3>Launchers</h3>
+          <p>Liloulap Launcher et JojoLauncher, deux launchers Minecraft custom. Le premier pour mon serveur, le second pour le Jojo SMP.</p>
+          <div class="tags"><span>Electron</span><span>Minecraft</span><span>Custom UI</span></div>
         </div>
+        <a class="p-link" href="https://github.com/liloulap66/Liloulap-Launcher" target="_blank" rel="noopener" data-hover="CODE"><i>↗</i> Voir sur GitHub</a>
+      </div>
+      <div class="p-visual"><div class="grid"></div><div class="glyph">▶ Play</div></div>
+    </article>
+  </section>
 
+  <!-- SERVEURS -->
+  <section class="beyond" id="serveurs">
+    <div class="beyond-circle"></div>
+    <div class="beyond-inner">
+      <div class="label">04 / serveurs</div>
+      <div class="srv">
+        <img src="https://cdn.discordapp.com/icons/1373379181924057229/185fa74b1240cf37fcec5cebc720987a.png?size=128" alt="" onerror="this.style.visibility='hidden'">
+        <div>
+          <div class="srv-name">Solar SMP</div>
+          <div class="srv-role"><b>Admin</b><b>Cofondateur</b><span>Serveur SMP</span></div>
+        </div>
+        <a class="srv-join" href="https://discord.gg/PXAEfkhHQT" target="_blank" rel="noopener">Rejoindre ↗</a>
+      </div>
+      <div class="srv">
+        <img src="https://cdn.discordapp.com/icons/919916249700507649/66e4168d4b0e7611aefd4c084e39af9d.png?size=128" alt="" onerror="this.style.visibility='hidden'">
+        <div>
+          <div class="srv-name">À l'ancienne</div>
+          <div class="srv-role"><b>Dev junior</b><span>Minecraft survie, sans artifices</span></div>
+        </div>
+        <a class="srv-join" href="https://discord.gg/79dGcVVaRt" target="_blank" rel="noopener">Rejoindre ↗</a>
+      </div>
+    </div>
+  </section>
 
-        
-        <audio id="background-music" loop>
-            <source src="assets/background_music.mp3" type="audio/mp3">
-        </audio>
-        <audio id="hacker-music" loop muted>
-            <source src="assets/hacker_music.mp3" type="audio/mp3">
-        </audio>
-        <audio id="rain-music" loop muted>
-            <source src="assets/rain_music.mp3" type="audio/mp3">
-        </audio>
-        <audio id="anime-music" loop muted>
-            <source src="assets/anime_music.mp3" type="audio/mp3">
-        </audio>
-        <audio id="car-music" loop muted>
-            <source src="assets/car_music.mp3" type="audio/mp3">
-        </audio>
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="label">05 / contact</div>
+    <h2 class="contact-title">
+      <div class="split-reveal">Une idée&nbsp;?</div>
+      <div class="split-reveal acc">Écris-moi.</div>
+    </h2>
+    <a class="mail" href="mailto:liloulap66@gmail.com" data-hover="MAIL">liloulap66@gmail.com</a>
+    <div class="socials">
+      <a class="mag" href="https://github.com/liloulap66" target="_blank" rel="noopener"><em>GitHub ↗</em></a>
+      <a class="mag" href="https://discord.com/users/1147105618642087966" target="_blank" rel="noopener"><em>Discord ↗</em></a>
+      <a class="mag" href="https://www.youtube.com/@liloulap" target="_blank" rel="noopener"><em>YouTube ↗</em></a>
+      <a class="mag" href="https://twitch.tv/liloulap" target="_blank" rel="noopener"><em>Twitch ↗</em></a>
+    </div>
+  </section>
+</main>
 
+<footer>
+  <div class="foot-row">
+    <span>© 2026 liloulap</span>
+    <button id="toTop">haut de page ↑</button>
+  </div>
+  <div class="foot-big" id="footBig">liloulap</div>
+</footer>
 
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-        <script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isTouch = matchMedia('(hover: none)').matches;
+
+/* ---------- smooth scroll ---------- */
+const lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+lenis.stop();
+
+document.querySelectorAll('[data-scroll]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  playSfx('wosh');
+  lenis.scrollTo(a.getAttribute('href'), { duration: 1.8, easing: t => 1 - Math.pow(1 - t, 4) });
+}));
+document.getElementById('toTop').onclick = () => lenis.scrollTo(0, { duration: 2.4 });
+
+/* ---------- helpers ---------- */
+function splitChars(el) {
+  const text = el.textContent;
+  el.innerHTML = '';
+  const out = [];
+  text.split(/(\s+)/).forEach(tok => {
+    if (!tok) return;
+    if (/^\s+$/.test(tok)) { el.appendChild(document.createTextNode(' ')); return; }
+    const word = document.createElement('span'); word.className = 'word';
+    [...tok].forEach(c => {
+      const w = document.createElement('span'); w.className = 'chw';
+      const s = document.createElement('span'); s.className = 'ch'; s.textContent = c;
+      w.appendChild(s); word.appendChild(w); out.push(s);
+    });
+    el.appendChild(word);
+  });
+  return out;
+}
+function fitWidth(id, ratio) {
+  const h = document.getElementById(id);
+  h.style.fontSize = '100px'; h.style.width = 'max-content';
+  const w = h.getBoundingClientRect().width;
+  h.style.width = '';
+  h.style.fontSize = (100 * innerWidth * ratio / w) + 'px';
+}
+
+/* ---------- stars (warp on scroll velocity) ---------- */
+const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+let W, H, DPR = Math.min(devicePixelRatio, 2), stars = [], vel = 0, mx = 0, my = 0;
+function resize() { W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; }
+resize(); addEventListener('resize', resize);
+for (let i = 0; i < 700; i++) stars.push({ x: (Math.random() - .5) * 2, y: (Math.random() - .5) * 2, z: Math.random() });
+lenis.on('scroll', e => { vel = e.velocity; });
+addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5); my = (e.clientY / innerHeight - .5); });
+let pmx = 0, pmy = 0, warp = 0;
+function drawStars() {
+  warp += (Math.min(Math.abs(vel), 60) * .0009 - warp) * .08;
+  pmx += (mx - pmx) * .05; pmy += (my - pmy) * .05;
+  ctx.fillStyle = 'rgba(8,8,10,.55)'; ctx.fillRect(0, 0, W, H);
+  const cx = W / 2 - pmx * 80 * DPR, cy = H / 2 - pmy * 80 * DPR, sp = .0008 + warp;
+  for (const s of stars) {
+    const pz = s.z; s.z -= sp;
+    if (s.z <= .02) { s.z = 1; s.x = (Math.random() - .5) * 2; s.y = (Math.random() - .5) * 2; continue; }
+    const k = .5 / s.z, x = cx + s.x * W * k, y = cy + s.y * H * k;
+    const k2 = .5 / pz, x2 = cx + s.x * W * k2, y2 = cy + s.y * H * k2;
+    const a = Math.min(1, (1 - s.z) * 1.4);
+    ctx.strokeStyle = s.x > .9 ? `rgba(198,255,46,${a})` : `rgba(235,232,218,${a})`;
+    ctx.lineWidth = (1 - s.z) * 2 * DPR;
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x, y); ctx.stroke();
+  }
+}
+if (!reduce) gsap.ticker.add(drawStars); else drawStars();
+
+/* ---------- cursor ---------- */
+if (!isTouch) {
+  const dot = document.querySelector('.cursor'), ring = document.querySelector('.cursor-ring');
+  const dx = gsap.quickSetter(dot, 'x', 'px'), dy = gsap.quickSetter(dot, 'y', 'px');
+  const rx = gsap.quickTo(ring, 'x', { duration: .15, ease: 'power2' }), ry = gsap.quickTo(ring, 'y', { duration: .15, ease: 'power2' });
+  addEventListener('mousemove', e => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
+  addEventListener('mousedown', () => ring.classList.add('is-down'));
+  addEventListener('mouseup', () => ring.classList.remove('is-down'));
+  document.addEventListener('mouseleave', () => gsap.to([dot, ring], { opacity: 0, duration: .2 }));
+  document.addEventListener('mouseenter', () => gsap.to([dot, ring], { opacity: 1, duration: .2 }));
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.classList.add('is-hover'); hoverTick(); });
+    el.addEventListener('mouseleave', () => ring.classList.remove('is-hover'));
+  });
+}
+
+/* ---------- audio ---------- */
+const MEDIA = 'Medias/';
+const music = new Audio(MEDIA + 'assets_background_music.mp3');
+music.loop = true; music.volume = 0; music.preload = 'auto';
+const sfx = {
+  start: Object.assign(new Audio(MEDIA + 'nintendo-game-boy-startup.mp3'), { volume: .45 }),
+  wosh: Object.assign(new Audio(MEDIA + 'wosh.mp3'), { volume: .35 }),
+};
+const MUSIC_VOL = .3;
+let soundOn = false;
+const soundBtn = document.getElementById('soundBtn');
+let lastWosh = 0;
+function playSfx(name) {
+  if (!soundOn) return;
+  const a = sfx[name];
+  if (name === 'wosh') {
+    const now = performance.now();
+    if (now - lastWosh < 300) return;          // évite les doublons
+    lastWosh = now;
+  }
+  a.currentTime = 0; a.play().catch(() => {});
+}
+// petit "tick" de survol, généré en direct (pas de fichier)
+let actx = null, lastTick = 0;
+function hoverTick() {
+  if (!soundOn) return;
+  const now = performance.now();
+  if (now - lastTick < 70) return;
+  lastTick = now;
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === 'suspended') actx.resume();
+  const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(1500, t);
+  o.frequency.exponentialRampToValueAtTime(900, t + .05);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(.06, t + .005);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + .07);
+  o.connect(g).connect(actx.destination);
+  o.start(t); o.stop(t + .08);
+}
+const vol = { v: 0 };
+function fadeMusic(to, d, done) {
+  gsap.to(vol, { v: to, duration: d, overwrite: true, onUpdate: () => { music.volume = vol.v; }, onComplete: done });
+}
+function setSound(on) {
+  soundOn = on;
+  soundBtn.classList.toggle('off', !on);
+  if (on) { music.play().catch(() => {}); fadeMusic(MUSIC_VOL, 2); }
+  else fadeMusic(0, .6, () => music.pause());
+}
+soundBtn.addEventListener('click', () => setSound(!soundOn));
+document.addEventListener('visibilitychange', () => {
+  if (!soundOn) return;
+  if (document.hidden) music.pause(); else music.play().catch(() => {});
+});
+
+/* ---------- ascii # ---------- */
+(function () {
+  const pre = document.getElementById('ascii');
+  const COLS = 48, ROWS = 27, RAMP = ' .,:;-=+*#%@';
+  const W = COLS * .6, H = ROWS; // cell aspect (mono char = .6em x 1em)
+  let amx = -9, amy = -9, t0 = performance.now(), last = 0;
+  addEventListener('mousemove', e => {
+    const r = pre.getBoundingClientRect();
+    amx = (e.clientX - r.left) / r.width; amy = (e.clientY - r.top) / r.height;
+  });
+  // signed "inside" value of the # shape (0 outside, up to 1 in the core)
+  function shape(u, v) {
+    const x = u + (v - .5) * .2;           // slant
+    const bar = (d, w) => Math.max(0, 1 - Math.abs(d) / w);
+    let a = 0;
+    if (v > .06 && v < .94) a = Math.max(a, bar(x - .37, .085), bar(x - .63, .085));
+    if (u > .1 && u < .9) a = Math.max(a, bar(v - .36, .075), bar(v - .64, .075));
+    return a;
+  }
+  function frame(now) {
+    if (now - last < 40) return; last = now;
+    const t = (now - t0) / 1000;
+    const ang = Math.sin(t * .45) * 1.05, c = Math.cos(ang), sx = c;
+    const glitch = Math.min(Math.abs(vel), 40) / 40;
+    let out = '';
+    for (let j = 0; j < ROWS; j++) {
+      const v = (j + .5) / ROWS;
+      const jitter = glitch > .05 && Math.random() < glitch * .3 ? (Math.random() - .5) * glitch * .4 : 0;
+      for (let i = 0; i < COLS; i++) {
+        const u = (i + .5) / COLS;
+        const us = .5 + (u - .5) / sx + jitter;          // spin around Y
+        let a = shape(us, v);
+        if (a > 0) {
+          const light = .55 + .45 * (us - .5) * 1.6 * Math.sin(ang) * 2;
+          a = a * (.55 + .45 * Math.abs(sx)) * (.75 + .25 * light);
+          a += Math.sin(i * .5 + j * .3 + t * 3) * .08;
+          const dm = Math.hypot((u - amx) * W / H, v - amy);
+          if (dm < .12) a = 1;
+        } else if (Math.random() < .004 + glitch * .02) a = .12;
+        const k = Math.max(0, Math.min(RAMP.length - 1, Math.round(a * (RAMP.length - 1))));
+        out += RAMP[k];
+      }
+      out += '\n';
+    }
+    pre.textContent = out;
+  }
+  if (reduce) frame(performance.now() + 1000); else gsap.ticker.add(() => frame(performance.now()));
+})();
+
+/* ---------- hero split ---------- */
+function fitHero(){fitWidth('heroTitle',.94);}
+fitHero();addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(()=>{fitHero();ScrollTrigger.refresh();});
+const heroChars = splitChars(document.getElementById('heroTitle'));
+gsap.set(heroChars, { yPercent: 115, rotate: 8 });
+gsap.set('.hero-fade', { opacity: 0, y: 20 });
+gsap.set('#ascii', { opacity: 0 });
+gsap.set('.nav', { yPercent: -100 });
+
+/* ---------- loader ---------- */
+const ln = document.getElementById('ln'), cnt = { v: 0 };
+const reveal = gsap.timeline({ paused: true })
+  .to('.loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' })
+  .to(heroChars, { yPercent: 0, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: .05 }, '-=.55')
+  .to('#ascii', { opacity: 1, duration: 1.5, ease: 'power2.out' }, '<')
+  .to('.hero-fade', { opacity: 1, y: 0, duration: 1, stagger: .1, ease: 'power3.out' }, '<.3')
+  .to('.nav', { yPercent: 0, duration: 1, ease: 'expo.out' }, '<')
+  .add(() => { document.querySelector('.loader').style.display = 'none'; lenis.start(); ScrollTrigger.refresh(); });
+gsap.timeline()
+  .to(cnt, { v: 100, duration: reduce ? .3 : 1.8, ease: 'power2.inOut', onUpdate: () => ln.textContent = Math.round(cnt.v) })
+  .to('.loader-bar', { width: '100%', duration: reduce ? .3 : 1.8, ease: 'power2.inOut' }, 0)
+  .to('.loader-enter', { opacity: 1, pointerEvents: 'auto', duration: .5 });
+document.querySelectorAll('.loader-enter button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.sound === '1') { setSound(true); playSfx('start'); }
+  gsap.to('.loader-enter', { opacity: 0, pointerEvents: 'none', duration: .3 });
+  reveal.play();
+}));
+
+/* ---------- hero scroll out ---------- */
+gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } })
+  .to(heroChars, { yPercent: i => -60 - (i % 3) * 40, rotate: i => (i % 2 ? 1 : -1) * 12, opacity: 0, stagger: .04, ease: 'none' }, 0)
+  .to('#ascii', { yPercent: -40, opacity: 0, ease: 'none' }, 0)
+  .to('.hero-meta, .hero-bottom', { y: -120, opacity: 0, ease: 'none' }, 0);
+
+/* ---------- nav hide/show + progress ---------- */
+let lastY = 0;
+lenis.on('scroll', ({ scroll, limit }) => {
+  if (scroll > 200 && scroll > lastY) gsap.to('.nav', { yPercent: -110, duration: .4, overwrite: 'auto' });
+  else gsap.to('.nav', { yPercent: 0, duration: .4, overwrite: 'auto' });
+  lastY = scroll;
+  gsap.set('.progress i', { scaleY: limit ? scroll / limit : 0 });
+});
+
+/* ---------- marquee (velocity reactive, seamless) ---------- */
+const marquees = [...document.querySelectorAll('.mq-row')].map(row => {
+  const track = row.querySelector('.mq-track');
+  return { row, track, dir: +row.dataset.dir, x: 0, w: 0 };
+});
+function buildMarquees() {
+  marquees.forEach(m => {
+    m.row.querySelectorAll('.mq-track.clone').forEach(c => c.remove());
+    m.w = m.track.getBoundingClientRect().width;
+    const copies = Math.ceil((innerWidth * 2) / m.w) + 1;
+    for (let i = 0; i < copies; i++) { const c = m.track.cloneNode(true); c.classList.add('clone'); c.setAttribute('aria-hidden', 'true'); m.row.appendChild(c); }
+    m.x = m.dir > 0 ? 0 : -m.w;
+  });
+}
+buildMarquees();
+document.fonts && document.fonts.ready.then(buildMarquees);
+addEventListener('resize', buildMarquees);
+let mqBoost = 0;
+gsap.ticker.add((time, dt) => {
+  mqBoost += (Math.min(Math.abs(vel), 50) / 10 - mqBoost) * .08;
+  marquees.forEach(m => {
+    if (!m.w) return;
+    m.x -= m.dir * (m.w / 25) * (1 + mqBoost) * (dt / 1000);
+    if (m.x <= -m.w) m.x += m.w;
+    if (m.x > 0) m.x -= m.w;
+    m.row.style.transform = `translate3d(${m.x}px,0,0)`;
+  });
+});
+const skewSet = gsap.quickTo('.mq-item', 'skewX', { duration: .6, ease: 'power3' });
+lenis.on('scroll', e => skewSet(gsap.utils.clamp(-8, 8, -e.velocity * .3)));
+gsap.ticker.add(() => { if (Math.abs(vel) < .1) skewSet(0); });
+// natural decay of vel (lenis stops emitting when idle)
+gsap.ticker.add(() => { vel *= .92; });
+
+/* ---------- about words fill ---------- */
+(function () {
+  const p = document.getElementById('aboutText');
+  const walk = (node, parentClass) => {
+    const frag = [];
+    node.childNodes.forEach(n => {
+      if (n.nodeType === 3) n.textContent.split(/\s+/).filter(Boolean).forEach(w => frag.push({ w, c: parentClass }));
+      else frag.push(...walk(n, n.className));
+    });
+    return frag;
+  };
+  const words = walk(p, '');
+  p.innerHTML = words.map(o => `<span class="w ${o.c || ''}">${o.w}</span>`).join(' ');
+  gsap.to(p.querySelectorAll('.w'), { opacity: 1, stagger: .1, ease: 'none',
+    scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+})();
+
+/* ---------- skills horizontal ---------- */
+const hTrack = document.getElementById('hTrack');
+const dist = () => hTrack.scrollWidth - innerWidth;
+const skillCards = gsap.utils.toArray('.skill');
+const hTween = gsap.to(hTrack, { x: () => -dist(), ease: 'none',
+  scrollTrigger: { trigger: '.skills', start: 'top top', end: () => '+=' + dist() * 1.1, pin: true, scrub: 1, invalidateOnRefresh: true,
+    onUpdate: self => {
+      gsap.set('.skills-bar i', { scaleX: self.progress });
+      document.getElementById('skCur').textContent = String(Math.min(10, 1 + Math.floor(self.progress * 10))).padStart(2, '0');
+    } } });
+skillCards.forEach(card => {
+  gsap.fromTo(card, { rotateY: -25, y: 60, opacity: .3 }, { rotateY: 0, y: 0, opacity: 1, ease: 'none',
+    scrollTrigger: { trigger: card, containerAnimation: hTween, start: 'left 100%', end: 'left 55%', scrub: true } });
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px'); card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    gsap.to(card, { rotateX: -((e.clientY - r.top) / r.height - .5) * 10, rotateY: ((e.clientX - r.left) / r.width - .5) * 10, transformPerspective: 900, duration: .4 });
+  });
+  card.addEventListener('mouseleave', () => gsap.to(card, { rotateX: 0, rotateY: 0, duration: .6 }));
+});
+gsap.from('.skills-head h2', { yPercent: 100, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.skills', start: 'top 60%' } });
+
+/* ---------- split reveals ---------- */
+document.querySelectorAll('.split-reveal').forEach(el => {
+  const ch = splitChars(el);
+  gsap.from(ch, { yPercent: 110, rotate: 6, duration: 1.2, ease: 'expo.out', stagger: .035,
+    scrollTrigger: { trigger: el, start: 'top 88%' } });
+});
+
+/* ---------- projects stack ---------- */
+/* ---------- wosh au début de chaque section ---------- */
+// le wosh part dès que la section commence à apparaître en bas de l'écran
+// (sauf Serveurs : il part quand le cercle vert s'ouvre)
+// (pas de wosh sur les petites sections : bandeau et À propos)
+[['#skills', 'top bottom'], ['#projects', 'top bottom'],
+ ['#serveurs', 'top 70%'], ['#contact', 'top bottom']].forEach(([sel, start]) =>
+  ScrollTrigger.create({ trigger: sel, start, refreshPriority: -1, onEnter: () => playSfx('wosh') }));
+
+const cards = gsap.utils.toArray('.p-card');
+cards.forEach((c, i) => {
+  c.style.top = `calc(12vh + ${i * 18}px)`;
+  gsap.from(c.querySelectorAll('h3, .p-info p, .tags span'), { y: 60, opacity: 0, stagger: .06, duration: 1, ease: 'expo.out',
+    scrollTrigger: { trigger: c, start: 'top 70%' } });
+  if (i < cards.length - 1) {
+    gsap.to(c, { scale: .9 - (cards.length - i) * .01, filter: 'brightness(.35) blur(2px)', ease: 'none',
+      scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
+  }
+});
+
+/* ---------- serveurs ---------- */
+gsap.timeline({ scrollTrigger: { trigger: '.beyond', start: 'top top', end: '+=160%', pin: true, scrub: 1,
+ } })
+  .to('.beyond-circle', { clipPath: 'circle(75% at 50% 50%)', ease: 'power2.inOut', duration: 1 })
+  .from('.beyond-inner .label', { opacity: 0, y: 20, duration: .3 }, '<.5')
+  .from('.srv', { yPercent: 60, opacity: 0, stagger: .2, duration: .5, ease: 'power3.out' }, '<')
+  .to({}, { duration: .5 });
+
+/* ---------- magnetic buttons ---------- */
+if (!isTouch) document.querySelectorAll('.mag, .p-link, #toTop').forEach(b => {
+  const xT = gsap.quickTo(b, 'x', { duration: .6, ease: 'elastic.out(1,.4)' }), yT = gsap.quickTo(b, 'y', { duration: .6, ease: 'elastic.out(1,.4)' });
+  b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); xT((e.clientX - r.left - r.width / 2) * .4); yT((e.clientY - r.top - r.height / 2) * .4); });
+  b.addEventListener('mouseleave', () => { xT(0); yT(0); });
+});
+gsap.from('.mag', { y: 60, opacity: 0, stagger: .08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.socials', start: 'top 90%' } });
+gsap.from('.mail', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.mail', start: 'top 90%' } });
+
+/* ---------- footer big text ---------- */
+function fitFoot(){fitWidth('footBig',.94);}
+fitFoot();addEventListener('resize',fitFoot);document.fonts&&document.fonts.ready.then(()=>{fitFoot();ScrollTrigger.refresh();});
+const footChars = splitChars(document.getElementById('footBig'));
+gsap.from(footChars, { yPercent: 100, stagger: .05, ease: 'none',
+  scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'max', scrub: 1 } });
+
+addEventListener('load', () => ScrollTrigger.refresh());
+</script>
 </body>
 </html>
